@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PLAYNEX - عالم الألعاب والهدايا لكل الأعمار">
+<title>PLAYNEX | عالم من المرح لكل الأعمار</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#071b43;--navy2:#102c5c;--gold:#e9ad43;--cream:#fffaf0;--ink:#17243a;--muted:#758096}
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.topline{background:#061633;color:#f8e6bf;font-size:12px;padding:7px 4%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topline span{white-space:nowrap}.topline b{color:var(--gold)}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #06163355}
+.head{max-width:1450px;margin:auto;padding:13px 4%;display:grid;grid-template-columns:230px 1fr 240px;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:27px;color:#f4bd58;letter-spacing:.5px}
+.logo-mark{font-size:38px;line-height:1}.logo small{display:block;color:#fff;font-size:10px;font-weight:500;letter-spacing:0;margin-top:-5px}
+.search{display:flex;background:#fff;border-radius:30px;overflow:hidden;border:2px solid #e8b44e;height:44px}
+.search input{border:0;outline:0;flex:1;padding:0 20px;font-family:inherit;font-size:13px;min-width:0}.search button{width:52px;border:0;background:var(--gold);color:var(--navy);font-size:20px}
+.actions{display:flex;justify-content:flex-end;gap:20px;font-size:13px;font-weight:700}.action{position:relative;white-space:nowrap}.count{background:var(--gold);color:var(--navy);border-radius:50%;font-size:10px;padding:1px 6px;margin-right:3px}
+nav{border-top:1px solid #ffffff20;max-width:1450px;margin:auto;padding:0 4%;display:flex;gap:32px;overflow:auto;white-space:nowrap;font-size:13px;font-weight:700}
+nav a{padding:12px 0;border-bottom:2px solid transparent}nav a:hover{color:var(--gold);border-color:var(--gold)}
+main{max-width:1450px;margin:auto;padding:0 4%}
+.hero{margin:14px 0 12px;border-radius:18px;overflow:hidden;min-height:320px;position:relative;background:linear-gradient(90deg,#061a3a88,#061a3a10),url('https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1600&q=85'),linear-gradient(110deg,#173b70,#071b43 58%,#183b70);background-size:cover;background-position:center;display:flex;align-items:center;color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,20,48,.08),rgba(5,20,48,.94) 56%,rgba(5,20,48,.72))}
+.hero-content{position:relative;z-index:1;width:54%;padding:35px 5% 35px 2%;margin-right:auto;text-align:right}
+.eyebrow{color:#f5c66f;font-weight:800;font-size:14px}.hero h1{font-size:clamp(32px,4.2vw,58px);line-height:1.25;margin:8px 0;color:#fff;font-weight:900}.hero h1 em{font-style:normal;color:#f4bd58}.hero p{font-size:17px;color:#f4ead5;margin:8px 0 22px}
+.primary{border:0;border-radius:30px;background:linear-gradient(135deg,#ffd47a,#e6a333);color:#182747;padding:11px 28px;font-weight:900;box-shadow:0 5px 16px #0003}
+.hero-gift{position:absolute;left:5%;top:50%;transform:translateY(-50%);font-size:110px;filter:drop-shadow(0 10px 12px #0007)}
+.ages{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:12px 0 14px}
+.age{min-height:82px;border:1px solid #e4b85e;border-radius:13px;background:linear-gradient(115deg,#0b2856,#123e76);color:white;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;font-weight:800;box-shadow:0 3px 8px #06163322}
+.age .age-icon{font-size:30px}.age small{display:block;color:#f4c66e;font-size:11px}
+.categories{background:#fff;border-radius:15px;box-shadow:0 4px 16px #1a2c4512;display:grid;grid-template-columns:repeat(7,1fr);padding:12px 8px;margin-bottom:22px}
+.cat{border:0;background:transparent;color:#25344a;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px;font-weight:800;font-size:12px;border-radius:10px}
+.cat span{font-size:29px}.cat:hover,.cat.active{background:#fff4db;color:#a56b13}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}.section-head h2{font-size:22px;margin:0;color:#152b4d}.section-head a{font-size:12px;color:#9a6a20;font-weight:800}
+.products{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+.product{background:#fff;border:1px solid #eee9df;border-radius:13px;padding:11px;text-align:center;position:relative;transition:.2s;min-width:0}
+.product:hover{transform:translateY(-4px);box-shadow:0 9px 22px #122b4a18}
+.product .photo{height:130px;border-radius:9px;background:linear-gradient(135deg,#f8f3e8,#edf1f7);display:flex;align-items:center;justify-content:center;font-size:76px;margin-bottom:9px}
+.heart{position:absolute;top:9px;right:10px;border:0;background:#fff9;border-radius:50%;font-size:17px;color:#9a8b7b}
+.product h3{font-size:12px;line-height:1.6;margin:4px 0;color:#27364c;min-height:38px}
+.rating{font-size:11px;color:#d49b34}.price{font-size:16px;font-weight:900;color:#9c4a34;margin:3px 0}.old{font-size:10px;color:#999;text-decoration:line-through;margin-right:5px}
+.add{background:var(--navy);color:white;border:0;border-radius:20px;padding:6px 15px;font-size:11px;font-weight:800;margin-top:5px}.add:hover{background:#17447d}
+.services{display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy);color:white;border-radius:14px;margin:20px 0 25px;padding:17px 10px;gap:8px}
+.service{display:flex;align-items:center;justify-content:center;gap:10px;border-left:1px solid #ffffff35;font-size:13px;font-weight:800}.service:last-child{border:0}.service span{font-size:26px;color:var(--gold)}
+footer{background:#061633;color:#e8e4dc;text-align:center;padding:22px;font-size:12px}footer b{color:var(--gold)}
+.cart-note{position:fixed;bottom:20px;left:20px;background:#102b55;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 5px 20px #0003;display:none;z-index:20}
+@media(max-width:900px){.head{grid-template-columns:1fr auto;gap:12px}.search{grid-column:1/-1;grid-row:2}.actions{gap:12px}.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(4,1fr)}.hero-content{width:70%}.hero-gift{font-size:75px}.ages{grid-template-columns:repeat(5,minmax(120px,1fr));overflow:auto}.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.topline{font-size:10px;justify-content:center}.head{padding:10px 4%;}.logo{font-size:22px}.logo-mark{font-size:30px}.actions{font-size:11px}nav{gap:20px}.hero{min-height:300px}.hero-content{width:100%;padding:28px 7%;background:#071b43a8}.hero h1{font-size:34px}.hero p{font-size:14px}.hero-gift{left:4%;top:14%;font-size:45px}.ages{grid-template-columns:repeat(5,145px)}.categories{grid-template-columns:repeat(4,1fr)}.cat{font-size:10px}.cat span{font-size:25px}.products{grid-template-columns:repeat(2,1fr);gap:9px}.product .photo{height:115px;font-size:65px}.section-head h2{font-size:18px}.services{font-size:11px}.service{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="topline"><span>🎁 شحن سريع لجميع المحافظات</span><span>🛡️ <b>دفع آمن ومضمون</b></span><span>⭐ جودة مضمونة</span><span>أهلاً بك في <b>PLAYNEX</b> ♡</span></div>
+<header>
+ <div class="head">
+  <a class="logo" href="#"><span class="logo-mark">🎮</span><span>PLAYNEX<small>العب • اكتشف • استمتع</small></span></a>
+  <div class="search"><input id="search" placeholder="ابحث عن لعبتك المفضلة..."><button onclick="searchProducts()">⌕</button></div>
+  <div class="actions"><a class="action" href="#products">🛒 سلة التسوق <span class="count" id="cartCount">0</span></a><a class="action" href="#account">♙ حسابي</a></div>
+ </div>
+ <nav><a href="#ages">تسوق حسب العمر</a><a href="#categories">التصنيفات</a><a href="#products">الأكثر مبيعاً</a><a href="#gifts">هدايا مميزة</a><a href="#contact">تواصل معنا</a></nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="hero-content"><div class="eyebrow">PLAYNEX • عالم الألعاب والهدايا</div><h1>عالم من المرح<br><em>لكل الأعمار</em></h1><p>ألعاب عصرية • هدايا مميزة • جودة مضمونة</p><button class="primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تسوق الآن ←</button></div>
+  <div class="hero-gift">🎁</div>
+ </section>
+ <section class="ages" id="ages">
+  <a class="age" href="#products"><span class="age-icon">🧸</span><span>من 3–5 سنوات<small>اكتشف الألعاب</small></span></a>
+  <a class="age" href="#products"><span class="age-icon">👧🏻</span><span>من 6–8 سنوات<small>اكتشف الألعاب</small></span></a>
+  <a class="age" href="#products"><span class="age-icon">🧒🏻</span><span>من 9–12 سنة<small>اكتشف الألعاب</small></span></a>
+  <a class="age" href="#products"><span class="age-icon">🎧</span><span>من 13–17 سنة<small>اكتشف الألعاب</small></span></a>
+  <a class="age" href="#products"><span class="age-icon">🎮</span><span>18 سنة فأكثر<small>اكتشف الألعاب</small></span></a>
+ </section>
+ <section class="categories" id="categories">
+  <button class="cat active" onclick="filterCategory('الكل',this)"><span>🧸</span>كل الألعاب</button>
+  <button class="cat" onclick="filterCategory('ألعاب البنات',this)"><span>🎀</span>ألعاب البنات</button>
+  <button class="cat" onclick="filterCategory('ألعاب إلكترونية',this)"><span>🎮</span>ألعاب إلكترونية</button>
+  <button class="cat" onclick="filterCategory('ألعاب جماعية',this)"><span>♟️</span>ألعاب جماعية</button>
+  <button class="cat" onclick="filterCategory('هدايا مميزة',this)"><span>🎁</span>هدايا مميزة</button>
+  <button class="cat" onclick="filterCategory('ألعاب تعليمية',this)"><span>🎓</span>ألعاب تعليمية</button>
+  <button class="cat" onclick="filterCategory('إكسسوارات',this)"><span>🎧</span>إكسسوارات</button>
+ </section>
+ <div class="section-head" id="products"><h2>🏆 الأكثر مبيعاً</h2><a href="#products">عرض الكل ←</a></div>
+ <section class="products" id="productGrid">
+  <article class="product" data-cat="هدايا مميزة" data-name="صندوق هدايا مميز"><button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button><div class="photo">🎁</div><h3>صندوق هدايا مميز</h3><div class="rating">★★★★★ <small>(4.8)</small></div><div class="price">299 جنيه</div><button class="add" onclick="addCart('صندوق هدايا مميز')">أضف للسلة</button></article>
+  <article class="product" data-cat="ألعاب إلكترونية" data-name="سيارة سباق ريموت كنترول"><button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button><div class="photo">🏎️</div><h3>سيارة سباق ريموت كنترول</h3><div class="rating">★★★★★ <small>(4.7)</small></div><div class="price">849 جنيه</div><button class="add" onclick="addCart('سيارة سباق ريموت كنترول')">أضف للسلة</button></article>
+  <article class="product" data-cat="ألعاب تعليمية" data-name="لعبة الحروف والأرقام"><button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button><div class="photo">🔠</div><h3>لعبة الحروف والأرقام</h3><div class="rating">★★★★★ <small>(4.8)</small></div><div class="price">399 جنيه</div><button class="add" onclick="addCart('لعبة الحروف والأرقام')">أضف للسلة</button></article>
+  <article class="product" data-cat="إكسسوارات" data-name="سماعة ألعاب احترافية"><button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button><div class="photo">🎧</div><h3>سماعة ألعاب احترافية</h3><div class="rating">★★★★☆ <small>(4.7)</small></div><div class="price">1,199 جنيه</div><button class="add" onclick="addCart('سماعة ألعاب احترافية')">أضف للسلة</button></article>
+  <article class="product" data-cat="ألعاب البنات" data-name="مكعبات بناء ملونة"><button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button><div class="photo">🧱</div><h3>مكعبات بناء ملونة</h3><div class="rating">★★★★★ <small>(4.9)</small></div><div class="price">649 جنيه</div><button class="add" onclick="addCart('مكعبات بناء ملونة')">أضف للسلة</button></article>
+  <article class="product" data-cat="ألعاب البنات" data-name="دبدوب قطيفة ناعم"><button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button><div class="photo">🧸</div><h3>دبدوب قطيفة ناعم</h3><div class="rating">★★★★★ <small>(4.9)</small></div><div class="price">499 جنيه</div><button class="add" onclick="addCart('دبدوب قطيفة ناعم')">أضف للسلة</button></article>
+ </section>
+ <section class="services" id="contact"><div class="service"><span>💳</span>طرق دفع متعددة</div><div class="service"><span>🚚</span>شحن سريع وآمن</div><div class="service"><span>↔️</span>استبدال أو استرجاع سهل</div><div class="service"><span>🎧</span>دعم فني على مدار الساعة</div></section>
+</main>
+<footer>© 2026 <b>PLAYNEX</b> — العب • اكتشف • استمتع<br>متجر الألعاب والهدايا لكل الأعمار في مصر</footer>
+<div class="cart-note" id="notice"></div>
+<script>
+let cart=0;
+function addCart(name){cart++;document.getElementById('cartCount').textContent=cart;let n=document.getElementById('notice');n.textContent='تمت إضافة '+name+' إلى السلة';n.style.display='block';setTimeout(()=>n.style.display='none',2200)}
+function filterCategory(cat,el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.product').forEach(p=>p.style.display=(cat==='الكل'||p.dataset.cat===cat)?'block':'none')}
+function searchProducts(){let q=document.getElementById('search').value.trim().toLowerCase();document.querySelectorAll('.product').forEach(p=>p.style.display=p.dataset.name.toLowerCase().includes(q)?'block':'none');document.getElementById('products').scrollIntoView({behavior:'smooth'})}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')searchProducts()});
+</script>
+</body></html>
