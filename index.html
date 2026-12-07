@@ -42,7 +42,7 @@ main{max-width:1536px;margin:auto;background:#fff} .visual{display:block;width:1
 <div class="top"><span>🎁 شحن سريع لجميع المحافظات</span><span>🛡️ دفع آمن وموثوق</span><span>⭐ جودة مضمونة</span><span>مرحباً بك في PLAYNEX ♡</span></div>
 <header>
 <div class="head">
-<div class="actions"><a aria-label="فتح سلة التسوق" href="#" id="openCart">🛒 سلة التسوق</a><a href="#account">👤 حسابي</a></div>
+<div class="actions"><a aria-label="فتح سلة التسوق" href="#" id="openCart" onclick="var c=document.getElementById('cartOverlay');if(c){c.style.display='flex';return false;}return false;">🛒 سلة التسوق</a>
 <form class="search" onsubmit="event.preventDefault(); alert('قريباً: البحث في منتجات PLAYNEX');"><input aria-label="بحث" placeholder="ابحث عن ألعابك المفضلة..."/><button aria-label="بحث">⌕</button></form>
 <div class="logo">🎮 PLAY<span>NEX</span><small>العب • اكتشف • استمتع</small></div>
 </div>
