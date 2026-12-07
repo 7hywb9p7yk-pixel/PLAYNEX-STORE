@@ -104,10 +104,127 @@ nav{max-width:1440px;margin:auto;display:flex;justify-content:center;gap:34px;pa
 <footer class="benefits" id="contact"><span>🎧 دعم فني على مدار الساعة</span><span>↩️ استبدال أو استرجاع سهل</span><span>🚚 شحن سريع وآمن</span><span>💳 طرق دفع متعددة</span></footer>
 <div id="toast" class="toast" role="status"></div>
 <script>
-let cart=[];
-function notify(t){const x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2300)}
-function addToCart(name){cart.push(name);document.getElementById('count').textContent=cart.length;notify('تمت إضافة '+name+' إلى السلة')}
-function showCart(){notify(cart.length?'عدد المنتجات في السلة: '+cart.length:'السلة فارغة حالياً')}
-function searchProducts(e){e.preventDefault();const q=document.getElementById('q').value.trim();let n=0;document.querySelectorAll('.product').forEach(p=>{const ok=!q||p.dataset.name.includes(q);p.style.display=ok?'':'none';if(ok)n++});notify(q?'نتائج البحث: '+n:'عرض كل المنتجات')}
+ let cart = [];
+
+function notify(t) {
+  const x = document.getElementById('toast');
+  x.textContent = t;
+  x.style.display = 'block';
+  setTimeout(() => x.style.display = 'none', 2300);
+}
+
+function updateCartCount() {
+  document.getElementById('count').textContent =
+    cart.reduce((sum, item) => sum + item.qty, 0);
+}
+
+function addToCart(name) {
+  const product = [...document.querySelectorAll('.product')]
+    .find(p => p.querySelector('h3')?.textContent.trim() === name);
+
+  if (!product) return notify('تعذر العثور على المنتج');
+
+  const price = Number(
+    product.querySelector('.price').textContent.replace(/[^\d.]/g, '')
+  );
+
+  const existing = cart.find(item => item.name === name);
+
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name, price, qty: 1 });
+  }
+
+  updateCartCount();
+  notify('تمت إضافة ' + name + ' إلى السلة');
+}
+
+function showCart() {
+  document.getElementById('cartOverlay')?.remove();
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  const overlay = document.createElement('div');
+  overlay.id = 'cartOverlay';
+  overlay.style.cssText =
+    'position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px';
+
+  overlay.innerHTML = `
+    <div style="background:white;width:100%;max-width:480px;max-height:85vh;overflow:auto;border-radius:20px;padding:22px;color:#101b30">
+      <h2 style="margin-top:0">🛒 سلة مشتريات PLAYNEX</h2>
+      <button onclick="closeCart()" style="float:left;border:0;background:#eee;border-radius:50%;padding:8px 12px">✕</button>
+      ${cart.length ? cart.map((item, i) => `
+        <div style="border-bottom:1px solid #ddd;padding:13px 0">
+          <b>${item.name}</b>
+          <p>${item.price} جنيه × ${item.qty} = ${item.price * item.qty} جنيه</p>
+          <button onclick="changeQty(${i},-1)">−</button>
+          <b style="padding:10px">${item.qty}</b>
+          <button onclick="changeQty(${i},1)">+</button>
+          <button onclick="removeItem(${i})" style="color:red;margin-right:15px">حذف</button>
+        </div>
+      `).join('') : '<p>السلة فارغة حالياً</p>'}
+      <h3>الإجمالي: ${total} جنيه</h3>
+      ${cart.length ? `
+        <button onclick="checkoutWhatsApp()" style="width:100%;padding:15px;background:#159b55;color:white;border:0;border-radius:12px;font-weight:bold;font-size:17px">
+          إتمام الطلب عبر واتساب
+        </button>` : ''}
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+}
+
+function changeQty(i, amount) {
+  cart[i].qty += amount;
+  if (cart[i].qty <= 0) cart.splice(i, 1);
+  updateCartCount();
+  showCart();
+}
+
+function removeItem(i) {
+  cart.splice(i, 1);
+  updateCartCount();
+  showCart();
+}
+
+function closeCart() {
+  document.getElementById('cartOverlay')?.remove();
+}
+
+function checkoutWhatsApp() {
+  if (!cart.length) return;
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  let message = 'مرحباً PLAYNEX STORE، أريد تأكيد طلبي:\n\n';
+
+  cart.forEach(item => {
+    message += ${item.name} - الكمية: ${item.qty} - السعر: ${item.price * item.qty} جنيه\n;
+  });
+
+  message += \nالإجمالي: ${total} جنيه\nأرجو تأكيد الطلب والشحن.;
+
+  window.open(
+    'https://wa.me/201032706056?text=' + encodeURIComponent(message),
+    '_blank'
+  );
+}
+
+function searchProducts(e) {
+  e.preventDefault();
+  const q = document.getElementById('q').value.trim();
+  let n = 0;
+
+  document.querySelectorAll('.product').forEach(p => {
+    const ok = !q || p.dataset.name.includes(q);
+    p.style.display = ok ? '' : 'none';
+    if (ok) n++;
+  });
+
+  notify(q ? 'نتائج البحث: ' + n : 'عرض كل المنتجات');
+}
+
+
+
 </script>
 </body></html>
