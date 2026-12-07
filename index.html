@@ -104,7 +104,7 @@ nav{max-width:1440px;margin:auto;display:flex;justify-content:center;gap:34px;pa
 <footer class="benefits" id="contact"><span>🎧 دعم فني على مدار الساعة</span><span>↩️ استبدال أو استرجاع سهل</span><span>🚚 شحن سريع وآمن</span><span>💳 طرق دفع متعددة</span></footer>
 <div id="toast" class="toast" role="status"></div>
 <script>
- let cart = [];
+ let  = [];
 
 function notify(t) {
   const x = document.getElementById('toast');
@@ -143,10 +143,10 @@ function addToCart(name) {
 function showCart() {
   document.getElementById('cartOverlay')?.remove();
 
-  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const total = .reduce((s, i) => s + i.price * i.qty, 0);
 
   const overlay = document.createElement('div');
-  overlay.id = 'cartOverlay';
+  overlay.id = 'Overlay';
   overlay.style.cssText =
     'position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px';
 
@@ -154,7 +154,7 @@ function showCart() {
     <div style="background:white;width:100%;max-width:480px;max-height:85vh;overflow:auto;border-radius:20px;padding:22px;color:#101b30">
       <h2 style="margin-top:0">🛒 سلة مشتريات PLAYNEX</h2>
       <button onclick="closeCart()" style="float:left;border:0;background:#eee;border-radius:50%;padding:8px 12px">✕</button>
-      ${cart.length ? cart.map((item, i) => `
+      ${cart.length ? .map((item, i) => `
         <div style="border-bottom:1px solid #ddd;padding:13px 0">
           <b>${item.name}</b>
           <p>${item.price} جنيه × ${item.qty} = ${item.price * item.qty} جنيه</p>
@@ -176,7 +176,7 @@ function showCart() {
 }
 
 function changeQty(i, amount) {
-  cart[i].qty += amount;
+  [i].qty += amount;
   if (cart[i].qty <= 0) cart.splice(i, 1);
   updateCartCount();
   showCart();
