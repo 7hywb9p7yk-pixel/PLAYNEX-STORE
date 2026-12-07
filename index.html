@@ -140,11 +140,9 @@ function addToCart(name) {
   notify('تمت إضافة ' + name + ' إلى السلة');
 }
 
-function showCart() {
-  document.getElementById('cartOverlay')?.remove();
+function showCart() {  document.getElementById('cartOverlay')?.remove();
 
-  const total = .reduce((s, i) => s + i.price * i.qty, 0);
-
+const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const overlay = document.createElement('div');
   overlay.id = 'Overlay';
   overlay.style.cssText =
