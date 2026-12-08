@@ -41,7 +41,7 @@ main{max-width:1536px;margin:auto;background:#fff} .visual{display:block;width:1
 <style>
 #openCart{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 #cartOverlay[aria-hidden="true"]{display:none}
-#cartOverlay[aria-hidden="false"]{display:flex}
+#cartOverlay[aria-hidden="false"]{display:flex!important;visibility:visible!important;pointer-events:auto!important}
 </style>
 </head>
 <body>
@@ -69,186 +69,78 @@ main{max-width:1536px;margin:auto;background:#fff} .visual{display:block;width:1
 <div aria-label="سلة التسوق" aria-modal="true" aria-hidden="true" id="cartOverlay" role="dialog"><div id="cartPanel"><div class="cart-head"><h2>🛒 سلة التسوق</h2><button aria-label="إغلاق" class="cart-close" id="closeCart" type="button">✕</button></div><div id="cartItems"></div><div class="cart-total" id="cartTotal">الإجمالي: 0 جنيه</div><button id="checkoutBtn" type="button">إتمام الطلب عبر واتساب</button></div></div><script>
 (() => {
   'use strict';
-
   const CART_KEY = 'playnex_cart_v1';
   const overlay = document.getElementById('cartOverlay');
   const panel = document.getElementById('cartPanel');
-  const openCartLink = document.getElementById('openCart');
-  const closeCartButton = document.getElementById('closeCart');
+  const closeBtn = document.getElementById('closeCart');
   const items = document.getElementById('cartItems');
   const totalEl = document.getElementById('cartTotal');
-  const checkoutButton = document.getElementById('checkoutBtn');
-
-  if (!overlay || !panel || !openCartLink || !closeCartButton || !items || !totalEl || !checkoutButton) {
-    console.error('PLAYNEX: عناصر سلة التسوق غير مكتملة.');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  if (!overlay || !panel || !closeBtn || !items || !totalEl || !checkoutBtn) {
+    console.error('PLAYNEX: cart markup missing');
     return;
   }
-
+  // Keep the dialog at the document root so no parent stacking/overflow rule can hide it.
+  if (overlay.parentElement !== document.body) document.body.appendChild(overlay);
   let cart = [];
   try {
-    const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-    cart = Array.isArray(saved) ? saved.filter(x =>
-      x && typeof x.name === 'string' &&
-      Number.isFinite(Number(x.price)) &&
-      Number.isFinite(Number(x.qty)) && Number(x.qty) > 0
-    ).map(x => ({ name: x.name, price: Number(x.price), qty: Number(x.qty) })) : [];
-  } catch (error) {
-    cart = [];
+    const stored = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (Array.isArray(stored)) cart = stored.filter(x => x && typeof x.name === 'string' && Number(x.qty) > 0)
+      .map(x => ({name:x.name, price:Number(x.price)||0, qty:Math.floor(Number(x.qty))}));
+  } catch (_) { cart = []; }
+  const money = n => Number(n||0).toLocaleString('en-US') + ' جنيه';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function render() {
+    if (!cart.length) items.innerHTML = '<div id="emptyCart">السلة فارغة حالياً. أضف ألعابك المفضلة 😊</div>';
+    else items.innerHTML = cart.map((p,i) => `<div class="cart-row"><strong>${esc(p.name)}</strong><span><button type="button" data-act="minus" data-i="${i}">−</button> ${p.qty} <button type="button" data-act="plus" data-i="${i}">+</button></span><span class="line-total">${money(p.price*p.qty)} <button type="button" data-act="remove" data-i="${i}">حذف</button></span></div>`).join('');
+    const count = cart.reduce((a,p)=>a+p.qty,0);
+    totalEl.textContent = 'الإجمالي: ' + money(cart.reduce((a,p)=>a+p.price*p.qty,0));
+    const trigger = document.getElementById('openCart');
+    if (trigger) trigger.textContent = count ? `🛒 سلة التسوق (${count})` : '🛒 سلة التسوق';
   }
-
-  const money = value => Number(value || 0).toLocaleString('en-US') + ' جنيه';
-
-  function saveCart() {
-    try {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    } catch (error) {
-      console.warn('تعذر حفظ السلة على هذا الجهاز.', error);
-    }
-    renderCart();
+  function save() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (_) {} render(); }
+  function open() {
+    render();
+    overlay.setAttribute('aria-hidden','false');
+    overlay.style.cssText += ';display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:fixed!important;inset:0!important;z-index:2147483647!important;';
+    document.body.style.overflow='hidden';
   }
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[char]));
+  function close() {
+    overlay.setAttribute('aria-hidden','true');
+    overlay.style.setProperty('display','none','important');
+    document.body.style.overflow='';
   }
-
-  function renderCart() {
-    if (!cart.length) {
-      items.innerHTML = '<div id="emptyCart">السلة فارغة حالياً. أضف ألعابك المفضلة 😊</div>';
-    } else {
-      items.innerHTML = cart.map((product, index) => `
-        <div class="cart-row">
-          <strong>${escapeHTML(product.name)}</strong>
-          <span>
-            <button type="button" data-act="minus" data-i="${index}" aria-label="تقليل الكمية">−</button>
-            ${product.qty}
-            <button type="button" data-act="plus" data-i="${index}" aria-label="زيادة الكمية">+</button>
-          </span>
-          <span class="line-total">
-            ${money(product.price * product.qty)}
-            <button type="button" data-act="remove" data-i="${index}" aria-label="حذف المنتج">حذف</button>
-          </span>
-        </div>
-      `).join('');
-    }
-
-    const count = cart.reduce((sum, product) => sum + product.qty, 0);
-    const total = cart.reduce((sum, product) => sum + product.price * product.qty, 0);
-    totalEl.textContent = 'الإجمالي: ' + money(total);
-    openCartLink.textContent = count ? `🛒 سلة التسوق (${count})` : '🛒 سلة التسوق';
-  }
-
-  function openCart() {
-    renderCart();
-    overlay.style.display = 'flex';
-    overlay.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    closeCartButton.focus();
-  }
-
-  function closeCart() {
-    overlay.style.display = 'none';
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    openCartLink.focus();
-  }
-
-  openCartLink.addEventListener('click', event => {
-    event.preventDefault();
-    openCart();
+  // Capture the click before other page handlers can cancel or swallow it.
+  document.addEventListener('click', e => {
+    const trigger = e.target && e.target.closest ? e.target.closest('#openCart') : null;
+    if (trigger) { e.preventDefault(); e.stopPropagation(); open(); return; }
+    if (e.target === closeBtn || (e.target && e.target.closest && e.target.closest('#closeCart'))) { e.preventDefault(); close(); return; }
+    if (e.target === overlay) close();
+  }, true);
+  panel.addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.getAttribute('aria-hidden') === 'false') close(); });
+  document.querySelectorAll('.add-cart').forEach(btn => btn.addEventListener('click', () => {
+    const name=btn.dataset.name||'منتج من PLAYNEX'; const price=Number(btn.dataset.price)||0;
+    const found=cart.find(p=>p.name===name); if(found) found.qty++; else cart.push({name,price,qty:1});
+    save(); const old=btn.textContent; btn.textContent='تمت الإضافة ✓'; setTimeout(()=>btn.textContent=old,900);
+  }));
+  items.addEventListener('click', e => {
+    const b=e.target.closest('button[data-act]'); if(!b) return;
+    const i=Number(b.dataset.i), p=cart[i]; if(!p) return;
+    if(b.dataset.act==='plus') p.qty++;
+    if(b.dataset.act==='minus') p.qty--;
+    if(b.dataset.act==='remove'||p.qty<=0) cart.splice(i,1);
+    save();
   });
-
-  closeCartButton.addEventListener('click', closeCart);
-
-  overlay.addEventListener('click', event => {
-    if (event.target === overlay) closeCart();
+  checkoutBtn.addEventListener('click', () => {
+    if(!cart.length){alert('السلة فارغة، أضف المنتجات أولاً');return;}
+    const total=cart.reduce((a,p)=>a+p.price*p.qty,0);
+    const lines=cart.map(p=>`${p.name} — الكمية: ${p.qty} — ${p.price*p.qty} جنيه`);
+    const msg=['طلب جديد من PLAYNEX STORE','',...lines,'',`الإجمالي: ${total} جنيه`,'من فضلكم أكدوا الطلب وتفاصيل الشحن.'].join('\n');
+    window.open('https://wa.me/201032706056?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
   });
-
-  panel.addEventListener('click', event => event.stopPropagation());
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && overlay.style.display === 'flex') closeCart();
-  });
-
-  document.querySelectorAll('.add-cart').forEach(button => {
-    button.addEventListener('click', () => {
-      const name = button.dataset.name || 'منتج من PLAYNEX';
-      const price = Number(button.dataset.price) || 0;
-      const existing = cart.find(product => product.name === name);
-
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ name, price, qty: 1 });
-      }
-
-      saveCart();
-      const previousText = button.textContent;
-      button.textContent = 'تمت الإضافة ✓';
-      window.setTimeout(() => { button.textContent = previousText; }, 900);
-    });
-  });
-
-  items.addEventListener('click', event => {
-    const button = event.target.closest('button[data-act]');
-    if (!button) return;
-
-    const index = Number(button.dataset.i);
-    const action = button.dataset.act;
-    const product = cart[index];
-    if (!product) return;
-
-    if (action === 'plus') product.qty += 1;
-    if (action === 'minus') product.qty -= 1;
-    if (action === 'remove' || product.qty <= 0) cart.splice(index, 1);
-    saveCart();
-  });
-
-  checkoutButton.addEventListener('click', () => {
-    if (!cart.length) {
-      alert('السلة فارغة، أضف المنتجات أولاً');
-      return;
-    }
-
-    const total = cart.reduce((sum, product) => sum + product.price * product.qty, 0);
-    const lines = cart.map(product =>
-      `${product.name} — الكمية: ${product.qty} — ${product.price * product.qty} جنيه`
-    );
-    const message = [
-      'طلب جديد من PLAYNEX STORE',
-      '',
-      ...lines,
-      '',
-      `الإجمالي: ${total} جنيه`,
-      'من فضلكم أكدوا الطلب وتفاصيل الشحن.'
-    ].join('\n');
-
-    window.open(
-      'https://wa.me/201032706056?text=' + encodeURIComponent(message),
-      '_blank',
-      'noopener,noreferrer'
-    );
-  });
-
-  const searchForm = document.querySelector('.search');
-  if (searchForm) {
-    searchForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const query = searchForm.querySelector('input').value.trim().toLowerCase();
-      let matches = 0;
-
-      document.querySelectorAll('.product').forEach(card => {
-        const match = !query || card.innerText.toLowerCase().includes(query);
-        card.style.display = match ? '' : 'none';
-        if (match) matches += 1;
-      });
-
-      if (query && !matches) alert('لم يتم العثور على منتج بهذا الاسم. جرّب كلمة أخرى.');
-      document.getElementById('best')?.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-
-  renderCart();
+  const search=document.querySelector('.search');
+  if(search) search.addEventListener('submit',e=>{e.preventDefault();const q=search.querySelector('input').value.trim().toLowerCase();let n=0;document.querySelectorAll('.product').forEach(card=>{const ok=!q||card.innerText.toLowerCase().includes(q);card.style.display=ok?'':'none';if(ok)n++;});if(q&&!n)alert('لم يتم العثور على منتج بهذا الاسم. جرّب كلمة أخرى.');document.getElementById('best')?.scrollIntoView({behavior:'smooth'});});
+  render();
 })();
 </script></body></html>
